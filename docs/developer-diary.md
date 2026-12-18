@@ -79,3 +79,7 @@ Validation: `npm ci`, `npm test`, and `npm audit --omit=dev` pass locally on Nod
 ## 2026-12-17 — Distinguish mapped Wrapbook reports from synthetic and native profiles
 
 Aligned offline validation with TakeAgent so ambiguous inputs cannot be mistaken for a verified report. Added synthetic regression coverage. All 95 tests passed locally. Live vendor access and native export certification were not tested. Publication is pending.
+
+## 2026-12-17 - Reject workbook styles that conceal report values
+
+Reject hiding number formats during archive inspection, including unused definitions because styles are not resolved per cell. All 96 synthetic tests passed. Native certification remains unverified. Publication is pending.

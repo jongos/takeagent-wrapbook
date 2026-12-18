@@ -2,6 +2,11 @@ import {fromBuffer} from 'yauzl';
 import sax from 'sax';
 
 export const xlsxLimits=Object.freeze({compressed:2_000_000,expanded:15_000_000,entry:8_000_000,entries:150,sheets:5,rows:10002,columns:32,cellCharacters:1000});
+function hidesValues(format) {
+  return typeof format === 'string' && format.includes(';') &&
+    format.split(';').every(section => ['', '@', '""', "''"].includes(section.trim()));
+}
+
 function reject(code){const error=new Error(code);error.code=code;throw error;}
 const disallowedCellTypes=new Set(['b','d','e']);
 function decodeXmlEntities(value){
@@ -14,6 +19,7 @@ function inspectXml(xml){
  p.onopentag=tag=>{
   if(++depth>40)reject('XLSX_XML_DEPTH');const name=tag.local;const attr=key=>tag.attributes[key]?.value;
   if(['f','definedName','mergeCell','oleObject','control','externalReference','dataValidation','hyperlink'].includes(name))reject('XLSX_ACTIVE_OR_MERGED_CONTENT');
+  if(name==='numFmt'&&hidesValues(attr('formatCode')))reject('XLSX_HIDDEN_CONTENT');
   if((name==='row'||name==='col')&&['1','true'].includes(attr('hidden')))reject('XLSX_HIDDEN_CONTENT');
   if(name==='sheet'){if(++sheets>xlsxLimits.sheets)reject('XLSX_SHEET_LIMIT');if(attr('state')&&attr('state')!=='visible')reject('XLSX_HIDDEN_CONTENT');}
   if(name==='Relationship'&&(attr('TargetMode')?.toLowerCase()==='external'||/(?:^|\/)\.\.(?:\/|$)|^[a-z]+:|\\/i.test(attr('Target')||'')))reject('XLSX_EXTERNAL_RELATIONSHIP');

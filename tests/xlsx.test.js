@@ -55,3 +55,10 @@ for(const [name,cell,location] of [
  });
 }
 
+
+test('hidden number formats fail closed before reading cell values', async()=>{
+ for(const code of [';;;',';;;@','&quot;&quot;;;&quot;&quot;;@']){
+  const styles='<styleSheet><numFmts><numFmt numFmtId="164" formatCode="'+code+'"/></numFmts></styleSheet>';
+  await assert.rejects(previewXlsx(workbook({extra:{'xl/styles.xml':styles}}),options,context),/HIDDEN/);
+ }
+});
