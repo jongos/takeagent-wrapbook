@@ -10,7 +10,7 @@ export {costFindings} from './companion.js';
 export const fields = Object.freeze(['originalBudget','revisedBudget','actuals','openCommitments','estimateToComplete','estimatedFinalCost']);
 export const SYNTHETIC_PROFILE = 'wrapbook-pas-synthetic-v1';
 export const NATIVE_COST_DETAIL_PROFILE = 'wrapbook-pas-cost-detail-csv-v1';
-const supportedProfiles = new Set([SYNTHETIC_PROFILE, NATIVE_COST_DETAIL_PROFILE]);
+const supportedProfiles = new Set([SYNTHETIC_PROFILE, 'takeagent-mapped-wrapbook-v1', NATIVE_COST_DETAIL_PROFILE]);
 const fail = message => { throw new Error(message); };
 const date = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value).toISOString().slice(0,10) === value;
 function money(value) {
@@ -62,7 +62,9 @@ export function preview(input, context) {
   const metadata = Object.fromEntries(['tenantId','projectId','revision','periodBasis','sourceName','currency','asOf','commitmentBasis','actualsBasis'].map(k=>[k,m[k]]));
   const content = {profile:input.profile,metadata,rows,totals,unit:'minor-currency-units'};
   const id = createHash('sha256').update(JSON.stringify(content)).digest('hex');
-  const warnings = input.profile === SYNTHETIC_PROFILE
+  const warnings = input.profile === 'takeagent-mapped-wrapbook-v1'
+    ? ['User-mapped columns; confirm report scope and cost definitions.', 'Cost data is not evidence of committed financing or collectible collateral.']
+    : input.profile === SYNTHETIC_PROFILE
     ? ['Synthetic profile only; native Wrapbook export compatibility is unverified.', 'Cost data is not evidence of committed financing or collectible collateral.']
     : ['Provisional native PAS detail profile; attested export required before certified interoperability.', 'Cost data is not evidence of committed financing or collectible collateral.'];
   if ((Date.parse(context.today)-Date.parse(m.asOf))/86400000 > 30) warnings.push('Report is more than 30 days old.');

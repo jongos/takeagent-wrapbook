@@ -137,7 +137,7 @@ export function previewNativePasCostDetailCsv(bytes, options, context) {
         'User-attested CSV export with default column names, Detail report type, cumulative actuals and remaining PO semantics.',
     },
     warnings: [
-      ...result.warnings.filter((w) => !w.startsWith('Synthetic profile')),
+      ...result.warnings.filter((w) => !w.startsWith('User-mapped columns')),
       'Provisional native profile: column names match public Wrapbook PAS documentation; renamed or customized exports need mapped-csv.',
       'Taxonomy band hints use provisional account-prefix rules only; not a certified chart-of-accounts map.',
     ],

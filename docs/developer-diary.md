@@ -75,3 +75,7 @@ Validation: `npm run lint`, `npm test`, and `npm audit --omit=dev` on Node 22 af
 Replaced the repository's prior implicit proprietary posture with the MediaHedge License Version 1.0 (`LICENSE`), set `package.json` `license` to `SEE LICENSE IN LICENSE` (left `private: true`), and added a README License section pointing at the TakeAgent Terms of Service. No runtime, test, or dependency changes; third-party package license metadata in `package-lock.json` is unchanged.
 
 Validation: `npm ci`, `npm test`, and `npm audit --omit=dev` pass locally on Node 22 before push.
+
+## 2026-12-17 — Distinguish mapped Wrapbook reports from synthetic and native profiles
+
+Aligned offline validation with TakeAgent so ambiguous inputs cannot be mistaken for a verified report. Added synthetic regression coverage. All 95 tests passed locally. Live vendor access and native export certification were not tested. Publication is pending.

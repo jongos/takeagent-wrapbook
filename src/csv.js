@@ -62,7 +62,7 @@ export function previewCsv(bytes, options, context) {
     }else reject('Only explicit detail/total rows supported; subtotal and episodic layouts need separate profiles');
   }
   if(!controlTotals)reject('Missing source control total');
-  const result=preview({profile:'wrapbook-pas-synthetic-v1',metadata:options.metadata,rows,controlTotals},context);
+  const result=preview({profile:'takeagent-mapped-wrapbook-v1',metadata:options.metadata,rows,controlTotals},context);
   const source={format:'csv',profile:options.profile,sha256:createHash('sha256').update(bytes).digest('hex'),columns:Object.fromEntries(keys.map(k=>[k,columns[k]+1])),totalRow};
   return {...result,source,warnings:[...result.warnings,'Mapped CSV is not a vendor-certified native export profile.']};
 }
